@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import CustomNavbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -11,24 +11,48 @@ import { CartContext } from './context/CartContext';
 import './App.css';
 
 function App() {
-  const [carrito, setCarrito] = useState([]);
+
+  const [carrito, setCarrito] = useState(() => {
+    try {
+      const carritoGuardado = localStorage.getItem('carrito');
+      return carritoGuardado ? JSON.parse(carritoGuardado) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(
+      'carrito',
+      JSON.stringify(carrito)
+    );
+  }, [carrito]);
 
   // Calculamos el total de items
-  const cantidadTotal = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+  const cantidadTotal = carrito.reduce(
+    (acc, item) => acc + item.cantidad,
+    0
+  );
 
   // Calculamos el precio total
-  const totalGeneral = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+  const totalGeneral = carrito.reduce(
+    (acc, item) => acc + item.precio * item.cantidad,
+    0
+  );
 
   const agregarAlCarrito = (producto, cantidad = 1) => {
-    if (producto.stock === 0) return; // Validación de seguridad
+    if (producto.stock === 0) return;
 
     setCarrito((prevCarrito) => {
-      const itemExistente = prevCarrito.find((item) => item.id === producto.id);
+      const itemExistente = prevCarrito.find(
+        (item) => item.id === producto.id
+      );
+
       if (itemExistente) {
-        // Verificar que no se exceda el stock
         if (itemExistente.cantidad + cantidad > producto.stock) {
           return prevCarrito;
         }
+
         return prevCarrito.map((item) =>
           item.id === producto.id
             ? { ...item, cantidad: item.cantidad + cantidad }
@@ -46,13 +70,17 @@ function App() {
 
     setCarrito((prevCarrito) =>
       prevCarrito.map((item) =>
-        item.id === id ? { ...item, cantidad: nuevaCantidad } : item
+        item.id === id
+          ? { ...item, cantidad: nuevaCantidad }
+          : item
       )
     );
   };
 
   const eliminarDelCarrito = (id) => {
-    setCarrito((prevCarrito) => prevCarrito.filter((item) => item.id !== id));
+    setCarrito((prevCarrito) =>
+      prevCarrito.filter((item) => item.id !== id)
+    );
   };
 
   const vaciarCarrito = () => {
@@ -74,15 +102,20 @@ function App() {
       <Router>
         <div className="d-flex flex-column min-vh-100 bg-light">
           <CustomNavbar />
+
           <main className="flex-grow-1">
             <Routes>
               <Route path="/" element={<Inicio />} />
               <Route path="/productos" element={<Productos />} />
-              <Route path="/producto/:id" element={<DetalleProducto />} />
+              <Route
+                path="/producto/:id"
+                element={<DetalleProducto />}
+              />
               <Route path="/carrito" element={<Carrito />} />
               <Route path="/contacto" element={<Contacto />} />
             </Routes>
           </main>
+
           <Footer />
         </div>
       </Router>
