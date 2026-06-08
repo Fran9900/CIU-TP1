@@ -58,14 +58,14 @@ Sigue estos pasos para clonar y ejecutar el proyecto localmente:
 
 ## Capturas de Pantalla
 ### INICIO
-![Inicio](public/CAPTURAS/inicio.png)
+![Inicio](public/capturas/inicio.png)
 
 ### CATALOGO
-![Inicio](public/CAPTURAS/catalogo.png)
+![Catalogo](public/capturas/catalogo.png)
 
 ### CARRITO
-![Inicio](public/CAPTURAS/carrito.png)
+![Carrito](public/capturas/carrito.png)
 
 ### CONTACTO
-![Inicio](public/CAPTURAS/contacto.png)
+![Contacto](public/capturas/contacto.png)
 
