@@ -1,8 +1,10 @@
-# Tienda Online React - Trabajo Práctico
+# Tienda Online React - Trabajo Práctico - Grupo 22
 
--- Descripcion pendiente 
+## Descripcion
 
-Funcionalidades Principales
+Tienda online llamada TechStore creada con React y Vite: catálogo de productos mockeados, búsqueda y filtros por categoría, vista de detalle por producto y un carrito de compras que valida stock; incluye un checkout simulado con formulario validado y feedback visual. Está pensada para ser responsive usando React Bootstrap y manejar el estado del carrito con Context API, ofreciendo una experiencia simple y realista.
+
+## Funcionalidades Principales
 
 - **Catálogo de Productos**: Listado de al menos 12 productos mockeados con información completa.
 - **Búsqueda y Filtros**: Busca por nombre o filtra por categorías.
@@ -48,7 +50,7 @@ Sigue estos pasos para clonar y ejecutar el proyecto localmente:
 6. **Abrir en el navegador**:
    Visita `http://localhost:5173/` (o la ruta que indique Vite en la consola).
 
-## Integrantes del Grupo
+## Integrantes del Grupo 22
 
 - Franco Ariel Martín
 - Guillermo Castro
