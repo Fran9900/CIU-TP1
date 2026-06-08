@@ -1,18 +1,39 @@
 import { Card, Button, Badge } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { CartContext } from '../context/CartContext';
+import MensajeConfirmacion from './MensajeConfirmacion';
 import { FaCartPlus } from 'react-icons/fa';
 
 const ProductoCard = ({ producto }) => {
-  const { agregarAlCarrito, carrito } = useContext(CartContext);
+  const { agregarAlCarrito, carrito, modificarCantidad, eliminarDelCarrito } = useContext(CartContext);
+  const [mostrarMensaje, setMostrarMensaje] = useState(false);
 
   const itemEnCarrito = carrito.find(item => item.id === producto.id);
-  const stockDisponible = itemEnCarrito 
-    ? producto.stock - itemEnCarrito.cantidad 
-    : producto.stock;
+  const cantidadEnCarrito = itemEnCarrito ? itemEnCarrito.cantidad : 0;
+  const stockDisponible = producto.stock - cantidadEnCarrito;
+  const sinStock = producto.stock === 0 && !itemEnCarrito;
 
-  const sinStock = stockDisponible <= 0;
+  const manejarRestar = () => {
+    if (!itemEnCarrito) return;
+
+    if (itemEnCarrito.cantidad > 1) {
+      modificarCantidad(producto.id, itemEnCarrito.cantidad - 1, producto.stock);
+    } else {
+      setMostrarMensaje(true);
+    }
+  };
+
+  const manejarSumar = () => {
+    if (stockDisponible > 0) {
+      agregarAlCarrito(producto, 1);
+    }
+  };
+
+  const manejarEliminarConfirmado = () => {
+    eliminarDelCarrito(producto.id);
+    setMostrarMensaje(false);
+  };
 
   return (
     <Card className="h-100 shadow-sm border-0 product-card">
@@ -23,7 +44,7 @@ const ProductoCard = ({ producto }) => {
           alt={producto.nombre} 
           style={{ height: '200px', objectFit: 'cover' }}
         />
-        {producto.stock === 0 && (
+        {producto.stock === 0 && !itemEnCarrito && (
           <Badge bg="danger" className="position-absolute top-0 end-0 m-2 fs-6">
             Sin Stock
           </Badge>
@@ -37,8 +58,11 @@ const ProductoCard = ({ producto }) => {
         </Card.Text>
         <div className="d-flex justify-content-between align-items-center mb-3">
           <span className="fs-4 fw-bold text-primary">${producto.precio}</span>
-          <small className="text-muted">Stock: {producto.stock}</small>
+          <small className={stockDisponible <= 0 ? 'text-danger' : 'text-muted'}>
+            Disponible: {stockDisponible}
+          </small>
         </div>
+
         <div className="d-grid gap-2">
           <Button 
             as={Link} 
@@ -47,17 +71,51 @@ const ProductoCard = ({ producto }) => {
           >
             Ver Detalle
           </Button>
-          <Button 
-            variant={sinStock ? "secondary" : "primary"}
-            disabled={sinStock}
-            onClick={() => agregarAlCarrito(producto)}
-            className="d-flex align-items-center justify-content-center"
-          >
-            <FaCartPlus className="me-2" />
-            {sinStock ? "No disponible" : "Agregar"}
-          </Button>
+
+          {itemEnCarrito ? (
+            <div className="d-flex align-items-center gap-2">
+              <Button
+                variant="outline-secondary"
+                onClick={manejarRestar}
+                className="flex-grow-1"
+              >
+                -
+              </Button>
+              <div className="px-3 py-2 border rounded text-center fw-bold" style={{ minWidth: '55px' }}>
+                {itemEnCarrito.cantidad}
+              </div>
+              <Button
+                variant="outline-secondary"
+                onClick={manejarSumar}
+                disabled={stockDisponible <= 0}
+                className="flex-grow-1"
+              >
+                +
+              </Button>
+            </div>
+          ) : (
+            <Button 
+              variant={sinStock ? "secondary" : "primary"}
+              disabled={sinStock}
+              onClick={() => agregarAlCarrito(producto)}
+              className="d-flex align-items-center justify-content-center"
+            >
+              <FaCartPlus className="me-2" />
+              {sinStock ? "No disponible" : "Agregar"}
+            </Button>
+          )}
         </div>
       </Card.Body>
+
+      <MensajeConfirmacion
+        mostrar={mostrarMensaje}
+        titulo="Eliminar producto"
+        mensaje={`¿Deseas eliminar "${producto.nombre}" del carrito?`}
+        textoConfirmar="Eliminar"
+        textoCancelar="Cancelar"
+        onAceptar={manejarEliminarConfirmado}
+        onCancelar={() => setMostrarMensaje(false)}
+      />
     </Card>
   );
 };

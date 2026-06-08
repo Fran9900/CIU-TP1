@@ -1,10 +1,29 @@
 import { Card, Button, Form, Row, Col } from 'react-bootstrap';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { CartContext } from '../context/CartContext';
+import MensajeConfirmacion from './MensajeConfirmacion';
 import { FaTrash } from 'react-icons/fa';
 
 const CarritoItem = ({ item }) => {
   const { modificarCantidad, eliminarDelCarrito } = useContext(CartContext);
+  const [mostrarMensaje, setMostrarMensaje] = useState(false);
+
+  const manejarRestar = () => {
+    if (item.cantidad > 1) {
+      modificarCantidad(item.id, item.cantidad - 1, item.stock);
+    } else {
+      setMostrarMensaje(true);
+    }
+  };
+
+  const manejarSumar = () => {
+    modificarCantidad(item.id, item.cantidad + 1, item.stock);
+  };
+
+  const manejarEliminarConfirmado = () => {
+    eliminarDelCarrito(item.id);
+    setMostrarMensaje(false);
+  };
 
   return (
     <Card className="mb-3 shadow-sm border-0">
@@ -27,8 +46,7 @@ const CarritoItem = ({ item }) => {
               <Button 
                 variant="outline-secondary" 
                 size="sm"
-                onClick={() => modificarCantidad(item.id, item.cantidad - 1, item.stock)}
-                disabled={item.cantidad <= 1}
+                onClick={manejarRestar}
               >
                 -
               </Button>
@@ -42,7 +60,7 @@ const CarritoItem = ({ item }) => {
               <Button 
                 variant="outline-secondary" 
                 size="sm"
-                onClick={() => modificarCantidad(item.id, item.cantidad + 1, item.stock)}
+                onClick={manejarSumar}
                 disabled={item.cantidad >= item.stock}
               >
                 +
@@ -59,13 +77,23 @@ const CarritoItem = ({ item }) => {
             <Button 
               variant="outline-danger" 
               size="sm"
-              onClick={() => eliminarDelCarrito(item.id)}
+              onClick={() => setMostrarMensaje(true)}
             >
               <FaTrash />
             </Button>
           </Col>
         </Row>
       </Card.Body>
+
+      <MensajeConfirmacion
+        mostrar={mostrarMensaje}
+        titulo="Eliminar producto"
+        mensaje={`¿Deseas eliminar "${item.nombre}" del carrito?`}
+        textoConfirmar="Eliminar"
+        textoCancelar="Cancelar"
+        onAceptar={manejarEliminarConfirmado}
+        onCancelar={() => setMostrarMensaje(false)}
+      />
     </Card>
   );
 };

@@ -51,8 +51,19 @@ Sigue estos pasos para clonar y ejecutar el proyecto localmente:
 ## Integrantes del Grupo
 
 - Franco Ariel Martín
+- Guillermo Castro
+- Damian Piana
 
-## Capturas de Pantalla (Opcional)
-Añadir capturas de la página de inicio, catálogo y carrito
+## Capturas de Pantalla
+### INICIO
+![Inicio](public/CAPTURAS/inicio.png)
 
-## Deploy (Opcional)
+### CATALOGO
+![Inicio](public/CAPTURAS/catalogo.png)
+
+### CARRITO
+![Inicio](public/CAPTURAS/carrito.png)
+
+### CONTACTO
+![Inicio](public/CAPTURAS/contacto.png)
+

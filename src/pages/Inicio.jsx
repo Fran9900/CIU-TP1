@@ -7,7 +7,7 @@ const Inicio = () => {
       {/* Hero Section */}
       <div className="bg-dark text-white py-5 text-center mb-5 hero-section" style={{ background: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") center/cover no-repeat', minHeight: '500px', display: 'flex', alignItems: 'center' }}>
         <Container>
-          <h1 className="display-3 fw-bold mb-4">Bienvenido a TechStore</h1>
+          <h1 className="display-3 fw-bold mb-4" style={{ color: 'gold' }}>Bienvenido a TechStore</h1>
           <p className="lead mb-5 fs-4">
             Descubre la última tecnología al mejor precio. Laptops, smartphones y mucho más.
           </p>
